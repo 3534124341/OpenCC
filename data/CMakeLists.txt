@@ -39,8 +39,6 @@ endforeach(DICT)
 add_custom_target(
   Dictionaries
   ALL
-  DEPENDS
-    ${DICT_TARGETS}
 )
 
 foreach(DICT ${DICTS_RAW})
@@ -130,34 +128,11 @@ else()
 endif()
 
 foreach(DICT ${DICTS})
-  add_custom_command(
-    OUTPUT
-      ${DICT}.ocd2
-    COMMENT
-      "Building ${DICT}.ocd2"
-    COMMAND
-      ${OPENCC_DICT_BIN}
-        --input ${DICT_${DICT}_INPUT}
-        --output ${DICT}.ocd2
-        --from text
-        --to ocd2
-    DEPENDS
-      ${DICT_WIN32_DEPENDS}
-      ${OPENCC_DICT_BIN}
-      ${DICT_${DICT}_INPUT}
-  )
-
   install(
     FILES
-      ${DICT_GENERATED_DIR}/${DICT}.ocd2
+      ${CMAKE_CURRENT_SOURCE_DIR}/${DICT}.ocd2
     DESTINATION
       ${DIR_SHARE_OPENCC}
-  )
-
-  set_directory_properties(
-    PROPERTIES
-      ADDITIONAL_MAKE_CLEAN_FILES
-        "${DICT_GENERATED_DIR}/${DICT}.ocd2"
   )
 endforeach(DICT)
 
